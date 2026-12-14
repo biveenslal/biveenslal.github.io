@@ -3,6 +3,15 @@
 // ==========================================================================
 
 document.addEventListener('DOMContentLoaded', () => {
+    // ---- Email de-obfuscation ----
+    // Addresses are stored split across data-u / data-d so they never appear
+    // whole in the HTML source, which keeps simple scrapers from harvesting them.
+    document.querySelectorAll('.js-email').forEach((link) => {
+        const addr = link.dataset.u + '@' + link.dataset.d;
+        const subject = link.dataset.subject;
+        link.href = 'mailto:' + addr + (subject ? '?subject=' + encodeURIComponent(subject) : '');
+    });
+
     // ---- Hamburger Menu Toggle ----
     const navToggle = document.getElementById('navToggle');
     const navMenu = document.getElementById('navMenu');
