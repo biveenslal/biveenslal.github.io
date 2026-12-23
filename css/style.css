@@ -218,6 +218,7 @@ main.container { flex: 1 0 auto; }
 
 /* ---------- Hero (home) ---------- */
 .hero {
+    --photo: clamp(156px, calc(6.7vw + 123px), 219.5px);
     position: relative; min-height: min(100vh, 880px);
     display: flex; flex-direction: column; justify-content: center;
     /* Equal breathing room above and below the scroll cue, scaled to viewport height */
@@ -236,16 +237,18 @@ main.container { flex: 1 0 auto; }
 .hero-inner > *:not(.atom) { position: relative; z-index: 1; grid-column: 1; }
 .hero-inner > .atom { grid-column: 2; grid-row: 1 / span 6; align-self: center; }
 
-/* Rubidium atom: the headshot is the nucleus */
+/* Rubidium atom: the headshot is the nucleus.
+   --photo scales with the window: 232px at 1440px wide, easing down to 156px on phones.
+   The inner orbit in main.js is measured from it. */
 .atom {
-    position: relative; width: 186px; height: 186px;
+    position: relative; width: var(--photo); height: var(--photo);
     display: flex; align-items: center; justify-content: center; z-index: 0;
 }
 .atom .shells { position: absolute; top: 50%; left: 50%; width: 0; height: 0; z-index: 0; pointer-events: none; opacity: 0.6; }
 .atom .shell {
-    position: absolute; top: 50%; left: 50%; border-radius: 50%;
+    /* Centred by the top/left set in main.js, so the animation only has to rotate */
+    position: absolute; border-radius: 50%;
     border: 1px solid rgba(98, 217, 221, 0.13);
-    transform: translate(-50%, -50%);
     animation: orbitSpin var(--dur) linear infinite;
 }
 .atom .shell.rev { animation-direction: reverse; border-color: rgba(143, 134, 214, 0.14); }
@@ -264,10 +267,10 @@ main.container { flex: 1 0 auto; }
     background: radial-gradient(circle at 35% 35%, #fff3cc, var(--gold));
     box-shadow: 0 0 13.02px 2.79px rgba(240, 185, 74, 0.7);
 }
-@keyframes orbitSpin { to { transform: translate(-50%, -50%) rotate(360deg); } }
+@keyframes orbitSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
 
 .hero-avatar {
-    width: 186px; height: 186px; border-radius: 50%; margin: 0 auto;
+    width: var(--photo); height: var(--photo); border-radius: 50%; margin: 0 auto;
     border: 1px solid var(--border-strong); overflow: hidden; position: relative; z-index: 1;
     box-shadow: 0 0 0 8.37px rgba(255, 255, 255, 0.028), 0 0 65.1px rgba(98, 217, 221, 0.14);
 }
@@ -604,8 +607,8 @@ main.container { flex: 1 0 auto; }
     .hero-links, .footer-links { max-width: none; }
     .hero { padding: 111.6px 22.32px var(--cue-space); min-height: 0; }
     .hero-inner { display: block; }
-    .hero-inner > .atom { margin: 0 0 37.2px; width: 156.24px; height: 156.24px; }
-    .hero-avatar { width: 156.24px; height: 156.24px; margin: 0; }
+    .hero-inner > .atom { margin: 0 0 37.2px; }
+    .hero-avatar { margin: 0; }
     .atom .shells { opacity: 0.3; }
     .stats-strip { grid-template-columns: repeat(2, 1fr); }
     .stat-card:nth-child(3) { padding-left: 0; border-left: 0; }

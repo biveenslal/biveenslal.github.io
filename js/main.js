@@ -130,7 +130,7 @@ document.addEventListener('DOMContentLoaded', () => {
         function buildAtom() {
             host.innerHTML = '';
             const vmax = Math.max(window.innerWidth, window.innerHeight);
-            const innerR = 110;                // closest orbit hugs the photo
+            const innerR = document.querySelector('.hero-avatar').offsetWidth / 2 + 17;   // closest orbit hugs the photo
             const outerR = Math.min(vmax * 0.62 * 0.558, 372);   // outermost orbit
             const n = SHELLS.length;
             // Start the gold electron where it is on screen: upper left, or lower right on small screens
@@ -140,6 +140,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 const shell = document.createElement('span');
                 shell.className = 'shell' + (i % 2 ? ' rev' : '');
                 shell.style.width = shell.style.height = (r * 2) + 'px';
+                shell.style.top = shell.style.left = -r + 'px';
                 shell.style.setProperty('--dur', durations[i] + 's');
                 const isValence = (i === n - 1);
                 for (let k = 0; k < count; k++) {
