@@ -304,7 +304,9 @@ main.container { flex: 1 0 auto; }
 }
 .badge:hover { border-color: var(--border-strong); color: var(--text); }
 
-.hero-links { display: flex; flex-wrap: wrap; gap: 9.3px; }
+/* Contact buttons: four equal columns, here and in the footer */
+.hero-links, .footer-links { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 9.3px; max-width: 595.2px; }
+.hero-links .btn, .footer-links .btn { justify-content: center; }
 .btn {
     display: inline-flex; align-items: center; gap: 7.44px; text-decoration: none; font-weight: 500; font-size: 0.92rem;
     padding: 9.3px 14.88px; border-radius: var(--r-sm);
@@ -544,7 +546,7 @@ main.container { flex: 1 0 auto; }
 }
 .footer .hero-name { font-size: clamp(2.2rem, 5.21vw, 3.8rem); margin-bottom: 14.88px; line-height: 1.02; }
 .footer .about-text { font-size: 1.15rem; }
-.footer-links { display: flex; gap: 9.3px; flex-wrap: wrap; margin: 24.18px 0 31.62px; }
+.footer-links { margin: 24.18px 0 31.62px; }
 .footer-copy { color: var(--text-faint); font-size: 0.86rem; margin-top: 5.58px; }
 /* The intro line is the first <p> in the footer, so these count from 2 */
 .footer-copy:nth-of-type(2) { display: none; }
@@ -599,6 +601,7 @@ main.container { flex: 1 0 auto; }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 920px) {
+    .hero-links, .footer-links { max-width: none; }
     .hero { padding: 111.6px 22.32px var(--cue-space); min-height: 0; }
     .hero-inner { display: block; }
     .hero-inner > .atom { margin: 0 0 37.2px; width: 156.24px; height: 156.24px; }
@@ -609,6 +612,7 @@ main.container { flex: 1 0 auto; }
     .stat-card:nth-child(n+3) { border-top: 0; }
 }
 @media (max-width: 580px) {
+    .hero-links, .footer-links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .navbar { width: calc(100% - 22.32px); top: 11.16px; padding: 5.58px 7.44px 5.58px 11.16px; }
     .nav-brand { font-size: 1.02rem; gap: 7.44px; }
     .nav-brand img { width: 26px; height: 26px; }
