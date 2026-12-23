@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 150" width="150" height="150">
+  <!-- h-bar running off the top and bottom of a dark tile -->
+  <defs><clipPath id="tile"><rect width="150" height="150" rx="33"/></clipPath></defs>
+  <rect width="150" height="150" rx="33" fill="#18202b"/>
+  <g clip-path="url(#tile)">
+   <g fill="#62d9dd" transform="translate(15.2 15) scale(.82)">
+    <!-- stem -->
+    <path d="M47-20H70.5L33.3 172H9.8z"/>
+    <!-- arch: thin where it leaves the stem, full weight in the leg -->
+    <path d="M44 117C57 96 75 81 95 81C119 81 133.5 98 133.5 125C133.5 139 130.5 156 126.5 172H103C107.5 154 111 137 111 121C111 103 105.5 91 93.5 91C73 91 50 113 39.9 138L36 130z"/>
+    <!-- bar: ends cut at the angle of the stem -->
+    <path d="M11.1 26.2H122L119.9 37.2H9z"/>
+    <circle cx="134" cy="31.7" r="8" fill="#f0b94a"/>
+   </g>
+  </g>
+</svg>

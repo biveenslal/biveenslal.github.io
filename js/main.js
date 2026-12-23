@@ -130,9 +130,11 @@ document.addEventListener('DOMContentLoaded', () => {
         function buildAtom() {
             host.innerHTML = '';
             const vmax = Math.max(window.innerWidth, window.innerHeight);
-            const innerR = 118;                // closest orbit hugs the photo
-            const outerR = Math.min(vmax * 0.62 * 0.6, 400);   // outermost orbit
+            const innerR = 110;                // closest orbit hugs the photo
+            const outerR = Math.min(vmax * 0.62 * 0.558, 372);   // outermost orbit
             const n = SHELLS.length;
+            // Start the gold electron where it is on screen: upper left, or lower right on small screens
+            const valenceStart = window.innerWidth > 920 ? 215 : 35;
             SHELLS.forEach((count, i) => {
                 const r = innerR + (outerR - innerR) * (i / (n - 1));
                 const shell = document.createElement('span');
@@ -143,7 +145,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 for (let k = 0; k < count; k++) {
                     const e = document.createElement('i');
                     e.className = 'electron' + (isValence ? ' valence' : '');
-                    e.style.setProperty('--a', (360 / count * k) + 'deg');
+                    e.style.setProperty('--a', (360 / count * k + (isValence ? valenceStart : 0)) + 'deg');
                     e.style.setProperty('--r', r + 'px');
                     shell.appendChild(e);
                 }

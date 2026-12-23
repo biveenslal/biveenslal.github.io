@@ -1,3 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 150" width="150" height="150">
-  <image href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJYAAACWCAYAAAA8AXHiAAAElElEQVR4nO3dUXLaQBCEYR9tj7Y302lyDicUJthljJE0PT3S/F/VvgbtpLU02Ine3o7k/c/8t95Fa3FvDy7aYE339uByOVUIFsLpQnVZw709uCiDhaYuJwrFHeEo7pAgWJDQfiIc7u3BheKOcBR3SNCvIEGwIEFxhwTFHeG0xZ1gtUW/ggTBggTFHRL0K4SjuEOCfgUJggUJijsk6FcNXYv1q2tuWMrTatl4TZFrKbRu1zScYVL+hbP8Kzlg2iLNqrcSwqX+PolVcc2MYHFa9VsJv7JNsDqulGAtBTbKIlisE6yZESzKe7+VEKxruJYCm2WdKlT3cFHiz7eWT+v6kxKrdT/SWbMW8RB/fm2cGL8qAwn+n1FIKPsEGiNYCMcDAiBBcYcExR0Syn7F91SNUdwRjuIOCYo7JCjukKC4Q4LijnAUd0hQ3CFBcYcExR0SFHeE48lekKC4Q4JgQYLiDgmKO8JR3CFBv4IEwYIExR0SFHeEo7hDgn4FCYIFCYo7JCjuCEdxhwT9ChIECxIUd0hQ3BFO/fgUNEW/ggTBgoT2Xz0P9/bgQr9COIo7JDr2q/vTxeYLi6eQbXL2YN0fixfVI5f/gcMTZyvu8UH6/eapcAOVoxx63h5ub2tZYSJkTx29uOuf/krANjlqv6obqLwZlHa0YB0nUM0DdqTifsxANQ2XcpBx16jtgflrhM2mpCMU97xTakl8rcuaIfMpqXK/0oR+efv8Tfqzk+Prt/I1Z1RW1aHFXdc9SHVntf/ayqn4gICYa1pkf2GagGmu1UYXqvX9av/XCLowfb/W6HCd6N9cViru+64lL1Bfr5lwPVTlyV77QjV1A3rp2qNnOKz7CVGhuG+/Bs8p9Uh0Tz08d3HfHqohn80a8ZViure0jy5Uv99120JVt4PwlvjBWdy3vfbMGcwOsTOsexM95Sru20I18gazQ3y1GO4trecq7mcebvy7wAFPLUdxX/eay6FCddP+E6IuVI+Hse6EPOCd+iH+1BruLb0uu7h3CdVF67fDzOLeKVQ38TMd7i29JrO47znpjiq+v073ll6TVdzXvc6wzSNa2x9O60J1D8i64Q7rPKIpOmx5GcV9XaimdyACmhkP97aeyyjunUN1o5ptWeri/vqfP92jkGoYrEUYrJMMKYBizqX5Q3VZwz0GOc0NPNzb+pk/VNM9ghStgqXtV4TqM82sp3tbj7mD1UmzYCmO54MPRUQTrKIfeghVHoKVsDpqEyxfv5rurVuo5l2OJ1jTvW2bRsFa0oPVWaNgcVplIlicVhIt/pO2/H413Vu201WP4d7aXW6wCn4kNmgSLNUmOa1+opvvcG/tjlDlI1gES0I14zLynugw3VstQznzMvKK+3RvtQyCRagklDMvg9Mqny5Yhb7KIVT5Th+snOI+3dssR/e9YZlg6fsVvjv9TawP1nRvsaTTz5vTKp+2fgz39q44rfJp3yWGe3sZxX24t1jS6b/DqvJkr26Uv0lSQoUne3V0+ptZt8HLGu7tlXX6m1kZLDym7bXTvT31BoscyQU1+ERIv3LgEyHBkjjIJ8K/YAkPQRkNqVAAAAAASUVORK5CYII=" width="150" height="150"/>
+  <!-- h-bar running off the top and bottom of a dark tile -->
+  <defs><clipPath id="tile"><rect width="150" height="150" rx="33"/></clipPath></defs>
+  <rect width="150" height="150" rx="33" fill="#18202b"/>
+  <g clip-path="url(#tile)">
+   <g fill="#62d9dd" transform="translate(15.2 15) scale(.82)">
+    <!-- stem -->
+    <path d="M47-20H70.5L33.3 172H9.8z"/>
+    <!-- arch: thin where it leaves the stem, full weight in the leg -->
+    <path d="M44 117C57 96 75 81 95 81C119 81 133.5 98 133.5 125C133.5 139 130.5 156 126.5 172H103C107.5 154 111 137 111 121C111 103 105.5 91 93.5 91C73 91 50 113 39.9 138L36 130z"/>
+    <!-- bar: ends cut at the angle of the stem -->
+    <path d="M11.100 26.2H137.1L135 37.2H9z"/>
+   </g>
+  </g>
 </svg>
